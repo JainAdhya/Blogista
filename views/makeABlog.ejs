@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Editor</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      * {
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        background-color: black;
+        color: black;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .left {
+        width: 75%;
+        display: flex;
+        flex-direction: column;
+        background-color: #f9f9f9;
+        /* align-items: center;
+        justify-content: center; */
+        padding: 10px;
+      }
+      .right {
+        width: 25%;
+        background-color: #f9f9f9;
+        padding: 10px;
+      }
+      .navbar {
+        width: 100%;
+      }
+      #blog {
+        width: 100%;
+        min-height: 90vh;
+        font-size: 1.2rem;
+        border: 1px solid grey;
+        padding: 10px;
+        margin-bottom: 20px;
+        background-color: white;
+        color: black;
+        overflow: auto;
+      }
+      .toolbar {
+        width: 100%;
+        height: 60px;
+        display: flex;
+        justify-content: left;
+        align-items: center;
+        border-bottom: 1px solid gainsboro;
+        margin-bottom: 20px;
+      }
+      .btn {
+        margin-right: 10px;
+        padding: 8px 12px;
+        background-color: black;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 0.9rem;
+      }
+      .right_title {
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      .input-group {
+        margin-bottom: 10px;
+      }
+      .input-group label {
+        font-weight: bold;
+      }
+      .input-group input,
+      .input-group select {
+        width: 100%;
+        padding: 6px 10px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 0.9rem;
+      }
+      .image-style label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      .image-style input {
+        width: 100%;
+        padding: 6px 10px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 0.9rem;
+      }
+      .image-style select {
+        width: 100%;
+        padding: 6px 10px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 0.9rem;
+      }
+      .font_align {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .font_align img {
+        width: 25px;
+        height: 25px;
+        cursor: pointer;
+        margin: 0 5px;
+      }
+      .title {
+        width: 90%;
+        height: auto;
+        border: 1px dashed #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+      .subtitle {
+        width: 90%;
+        height: auto;
+        border: 1px dashed #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+      .body-text {
+        width: 90%;
+        height: auto;
+        border: 1px dashed #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include("partials/nav") %>
+
+    <div class="left">
+      <div class="toolbar">
+        <button class="btn add_a_title">Add a Title</button>
+        <button class="btn add_a_subtitle">Add a Subtitle</button>
+        <button class="btn add_a_body">Add a Body</button>
+        <button class="btn add_a_image">
+          Add an Image <input type="file" class="image-input" />
+        </button>
+      </div>
+      <div id="blog"></div>
+    </div>
+    <div class="right">
+      <h2 class="right_title">Design</h2>
+      <div class="background-color input-group">
+        <label for="bgcolor">Background-color:</label>
+        <input type="color" id="bgcolor" />
+      </div>
+      <div class="text_style">
+        <h3>Text</h3>
+        <div class="input-group">
+          <label for="font-style">Font style:</label>
+          <select id="font-style">
+            <option value="Arial">Arial</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Verdana">Verdana</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="font-weight">Font Weight:</label>
+          <select id="font-weight">
+            <option value="normal">Normal</option>
+            <option value="bold">Bold</option>
+            <option value="bolder">Bolder</option>
+            <option value="lighter">Lighter</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="font-size">Font Size:</label>
+          <select id="font-size">
+            <option value="1rem">Small</option>
+            <option value="1.2rem">Medium</option>
+            <option value="1.5rem">Large</option>
+            <option value="2rem">Extra Large</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="font-color">Font Color:</label>
+          <input type="color" id="font-color" />
+        </div>
+        <div class="font_align">
+          <img
+            src="/images/align-left.png"
+            alt="align_left"
+            class="align-left"
+          />
+          <img
+            src="/images/align-right.png"
+            alt="align_right"
+            class="align-right"
+          />
+          <img src="/images/format.png" alt="format" class="align-center" />
+          <img
+            src="/images/justification.png"
+            alt="justification"
+            class="align-justify"
+          />
+        </div>
+      </div>
+      <div class="image-style">
+        <h3>Image</h3>
+        <div class="input-group">
+          <label for="image-width">Width:</label>
+          <input type="number" id="image-width" />
+        </div>
+        <div class="input-group">
+          <label for="image-height">Height:</label>
+          <input type="number" id="image-height" />
+        </div>
+        <div class="input-group">
+          <label for="image-filter">Filter:</label>
+          <select id="image-filter">
+            <option value="none">None</option>
+            <option value="grayscale(100%)">Grayscale</option>
+            <option value="sepia(100%)">Sepia</option>
+            <option value="blur(5px)">Blur</option>
+          </select>
+        </div>
+      </div>
+      <form
+        id="blog-form"
+        action="/makeABlog/<%= locals.blog_id %>"
+        method="POST"
+      >
+        <button type="submit" class="btn btn-primary">Save Blog</button>
+      </form>
+    </div>
+
+    <script>
+      const titleButton = document.querySelector(".add_a_title");
+      const subtitleButton = document.querySelector(".add_a_subtitle");
+      const bodyButton = document.querySelector(".add_a_body");
+      const imageInput = document.querySelector(
+        ".add_a_image input[type='file']"
+      );
+      const blogContainer = document.getElementById("blog");
+      const bgColorInput = document.getElementById("bgcolor");
+      const fontStyleSelect = document.getElementById("font-style");
+      const fontWeightSelect = document.getElementById("font-weight");
+      const fontSizeSelect = document.getElementById("font-size");
+      const fontColorInput = document.getElementById("font-color");
+      const alignLeftButton = document.querySelector(".align-left");
+      const alignRightButton = document.querySelector(".align-right");
+      const alignCenterButton = document.querySelector(".align-center");
+      const alignJustifyButton = document.querySelector(".align-justify");
+      const imageWidthInput = document.getElementById("image-width");
+      const imageHeightInput = document.getElementById("image-height");
+      const imageFilterSelect = document.getElementById("image-filter");
+
+      let currentEditableElement = null;
+
+      bgColorInput.addEventListener("change", (event) => {
+        blogContainer.style.backgroundColor = event.target.value;
+      });
+
+      fontStyleSelect.addEventListener("change", (event) => {
+        if (currentEditableElement) {
+          currentEditableElement.style.fontFamily = event.target.value;
+        }
+      });
+
+      fontWeightSelect.addEventListener("change", (event) => {
+        if (currentEditableElement) {
+          currentEditableElement.style.fontWeight = event.target.value;
+        }
+      });
+
+      fontSizeSelect.addEventListener("change", (event) => {
+        if (currentEditableElement) {
+          currentEditableElement.style.fontSize = event.target.value;
+        }
+      });
+
+      fontColorInput.addEventListener("change", (event) => {
+        if (currentEditableElement) {
+          currentEditableElement.style.color = event.target.value;
+        }
+      });
+
+      alignLeftButton.addEventListener("click", () => {
+        if (currentEditableElement) {
+          currentEditableElement.style.textAlign = "left";
+        }
+      });
+
+      alignRightButton.addEventListener("click", () => {
+        if (currentEditableElement) {
+          currentEditableElement.style.textAlign = "right";
+        }
+      });
+
+      alignCenterButton.addEventListener("click", () => {
+        if (currentEditableElement) {
+          currentEditableElement.style.textAlign = "center";
+        }
+      });
+
+      alignJustifyButton.addEventListener("click", () => {
+        if (currentEditableElement) {
+          currentEditableElement.style.textAlign = "justify";
+        }
+      });
+
+      imageWidthInput.addEventListener("change", (event) => {
+        const width = event.target.value + "px";
+        if (
+          currentEditableElement &&
+          currentEditableElement.tagName === "IMG"
+        ) {
+          currentEditableElement.style.width = width;
+        }
+      });
+
+      imageHeightInput.addEventListener("change", (event) => {
+        const height = event.target.value + "px";
+        if (
+          currentEditableElement &&
+          currentEditableElement.tagName === "IMG"
+        ) {
+          currentEditableElement.style.height = height;
+        }
+      });
+
+      imageFilterSelect.addEventListener("change", (event) => {
+        if (
+          currentEditableElement &&
+          currentEditableElement.tagName === "IMG"
+        ) {
+          currentEditableElement.style.filter = event.target.value;
+        }
+      });
+
+      titleButton.addEventListener("click", () => {
+        const titleElement = document.createElement("h1");
+        titleElement.contentEditable = "true";
+        titleElement.classList.add("title");
+        titleElement.innerText = "Click to edit title";
+        titleElement.addEventListener("focus", () => {
+          currentEditableElement = titleElement;
+        });
+        blogContainer.appendChild(titleElement);
+      });
+
+      subtitleButton.addEventListener("click", () => {
+        const subtitleElement = document.createElement("h2");
+        subtitleElement.contentEditable = "true";
+        subtitleElement.classList.add("subtitle");
+        subtitleElement.innerText = "Click to edit subtitle";
+        subtitleElement.addEventListener("focus", () => {
+          currentEditableElement = subtitleElement;
+        });
+        blogContainer.appendChild(subtitleElement);
+      });
+
+      bodyButton.addEventListener("click", () => {
+        const bodyElement = document.createElement("p");
+        bodyElement.contentEditable = "true";
+        bodyElement.classList.add("body-text");
+        bodyElement.innerText = "Click to edit body text";
+        bodyElement.addEventListener("focus", () => {
+          currentEditableElement = bodyElement;
+        });
+        blogContainer.appendChild(bodyElement);
+      });
+
+      imageInput.addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.classList.add("image");
+            blogContainer.appendChild(img);
+            currentEditableElement = img;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      document
+        .getElementById("blog-form")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // Prevent the default form submission
+
+          // Get the inner HTML of the blog container
+          const blogContent = document.getElementById("blog").innerHTML;
+
+          // Create a hidden input element to store the blog content
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = "inner_html";
+          input.value = blogContent;
+
+          // Append the hidden input to the form
+          this.appendChild(input);
+
+          // Submit the form
+          this.submit();
+        });
+    </script>
+  </body>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+</html>

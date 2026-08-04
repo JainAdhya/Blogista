@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <style>
+      * {
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100vw;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f8f9fa;
+        color: #343a40;
+      }
+
+      .container {
+        width: 90%;
+        margin: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      h1 {
+        margin: 20px 0;
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 600px;
+        margin: 20px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .card img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+      }
+
+      .card h1 {
+        font-size: 1.5rem;
+        margin: 10px 0;
+      }
+
+      .card h2 {
+        font-size: 1.2rem;
+        margin: 10px 0;
+      }
+
+      .card h3 {
+        font-size: 1rem;
+        margin: 10px 0;
+      }
+
+      .card button {
+        margin-top: 10px;
+      }
+
+      .card button a {
+        text-decoration: none;
+        color: white;
+      }
+
+      .card button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .card button:hover {
+        background-color: #0056b3;
+      }
+
+      .author {
+        display: flex;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      .author img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin-right: 20px;
+      }
+
+      .author p {
+        font-size: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include("partials/nav") %>
+    <div class="container">
+      <% if (blog && blog.length > 0) { %>
+      <h1>Complete Blog</h1>
+      <% blog.forEach(element => { %> <% if (element.inner_html) { %>
+      <div class="card <%= element.categories %>">
+        <img
+          src="<%= element.cover_image.slice(55).replace(/\\/g, '/') %>"
+          alt="Cover Image"
+        />
+        <h1><%= element.blog_title %></h1>
+        <h2>Categories: <%= element.categoRY %></h2>
+        <% if (element.date) { %>
+        <h3><%= element.date.toDateString() %></h3>
+        <% } %>
+        <h3><%= element.likes %> Likes</h3>
+        <button><a href="/blogs/<%= element._id %>">View</a></button>
+      </div>
+      <% } %> <% }) %>
+      <h1>Incomplete Blog</h1>
+      <% blog.forEach(element => { %> <% if (!element.inner_html) { %>
+      <div class="card <%= element.categories %>">
+        <img
+          src="<%= element.cover_image.slice(55).replace(/\\/g, '/') %>"
+          alt="Cover Image"
+        />
+        <h1><%= element.blog_title %></h1>
+        <h2>Categories: <%= element.categories %></h2>
+        <h3><%= element.likes %> Likes</h3>
+        <button><a href="/makeABlog/<%= element._id %>">Complete</a></button>
+      </div>
+      <% } %> <% }) %> <% } else { %>
+      <h1>Blogs not found</h1>
+      <button><a href="/blog_form/<%= locals.id %>">Write a blog</a></button>
+      <% } %>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

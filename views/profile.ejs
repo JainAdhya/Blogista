@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f9fa;
+        color: #343a40;
+      }
+
+      .container {
+        width: 80%;
+        margin: auto;
+        padding: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .left {
+        width: 30%;
+        text-align: center;
+        margin-right: 20px;
+      }
+
+      .left img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        border-radius: 50%;
+        margin-bottom: 10px;
+      }
+
+      .right {
+        width: 60%;
+      }
+
+      .right h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      .right p {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+      }
+
+      .follow {
+        width: 20%;
+        text-align: center;
+        margin: 20px 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .follow img {
+        width: 100%;
+        max-width: 100px;
+        height: auto;
+        border-radius: 50%;
+        margin-bottom: 10px;
+      }
+
+      .follow p {
+        font-size: 1rem;
+        margin-bottom: 5px;
+      }
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      form {
+        margin-top: 10px;
+      }
+
+      form button {
+        background-color: #dc3545;
+      }
+
+      form button:hover {
+        background-color: #c82333;
+      }
+      section{
+        width: 90%;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include("partials/nav") %> <% if (user === "user not found") { %>
+    <div class="container">
+      <h1>User not logged in</h1>
+      <button><a href="/signup">Login</a></button>
+    </div>
+    <% } else { %> <% if (user._id.toString() === id.toString()) { %>
+    <div class="container">
+      <div class="left">
+        <% if (user.profile_image === "/images/download (1).jpeg") { %>
+        <img src="<%= user.profile_image %>" alt="Profile Image" />
+        <% } else { %>
+        <img
+          src="<%= user.profile_image.slice(55).replace(/\\/g, '/') %>"
+          alt="Profile Image"
+        />
+        <% } %>
+      </div>
+      <div class="right">
+        <h1><%= user.username %></h1>
+        <p>Email: <%= user.email %></p>
+        <p>Followers: <%= user.followers %></p>
+        <p>Writer's Note: <%= user.writersNote %></p>
+        <p>Number of Blogs: <%= user.numberOfBlogs %></p>
+      </div>
+      <section>
+      <h3>Following</h3>
+      <% auser.forEach(auser => { %> <% if
+      (auser.follow_id.includes(user._id.toString())) { %>
+        <div class="card" style="width: 18rem">
+          <img
+            src="<%= auser.profile_image.slice(55).replace(/\\/g, '/')  %>"
+            class="card-img-top"
+            alt="..."
+          />
+          <div class="card-body">
+            <h3>
+              <a href="/profile/<%= auser._id %>"><%= auser.username %></a>
+            </h3>
+            <p class="card-text"><%= auser.followers %></p>
+          </div>
+        </div>
+      <% } %> <% }) %>
+    </div>
+  </section>
+    <% } else { %>
+    <div class="container">
+      <div class="left">
+        <% if (user.profile_image === "/images/download (1).jpeg") { %>
+        <img src="<%= user.profile_image %>" alt="Profile Image" />
+        <% } else { %>
+        <img
+          src="<%= user.profile_image.slice(55).replace(/\\/g, '/') %>"
+          alt="Profile Image"
+        />
+        <% } %>
+      </div>
+      <div class="right">
+        <h1><%= user.username %></h1>
+        <p>Email: <%= user.email %></p>
+        <p>Writer's Note: <%= user.writersNote %></p>
+        <p>Number of Blogs: <%= user.numberOfBlogs %></p>
+        <p>Followers: <%= user.followers %></p>
+      </div>
+      <% if (user.follow_id && user.follow_id.includes(id)) { %>
+      <form action="/profile/unfollow/<%= user._id %>" method="POST">
+        <button type="submit">Unfollow</button>
+      </form>
+      <% } else { %>
+      <form action="/profile/addfollow/<%= user._id %>" method="POST">
+        <button type="submit">Follow</button>
+      </form>
+      <% } %>
+    </div>
+    <% } %> <% } %>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

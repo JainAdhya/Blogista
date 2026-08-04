@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <style>
+     body {
+  width: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+.container {
+  width: 80%;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.left, .right {
+  margin: 10px;
+}
+
+.left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.left img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.right {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.label {
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: #f1f1f1;
+  border-radius: 5px;
+}
+
+.input {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 10px 5px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.hide {
+  display: none;
+}
+
+    </style>
+  </head>
+  <body>
+    <%- include("partials/nav") %>
+    <% if (locals.user == "user not found") { %>
+      <div class="container">
+        <h1>User not logged in</h1>
+        <button><a href="/signup">Login</a></button>
+      </div>
+    <% } else { %>
+      <div class="container">
+        <div class="left">
+          <form
+            action="/EditProfile/<%= user._id %>"
+            method="POST"
+            enctype="multipart/form-data"
+          >
+            <label for="profile_image">Profile Image:</label>
+            <% if (user.profile_image === "/images/download (1).jpeg") { %>
+                <img src="<%= user.profile_image %>" alt="Profile Image" />
+                <% } else { %>
+                <img
+                  src="<%= user.profile_image.slice(55).replace(/\\/g, '/') %>"
+                  alt="Profile Image"
+                />
+                <% } %>
+            <input type="file" class="imageInput hide input" name="profile_image"/>
+        </div>
+        <div class="right">
+          <label for="username">Username</label>
+          <p class="label"><%= user.username %></p>
+          <input type="text" name="username" id="username" class="input hide" placeholder="<%= user.username %>">
+          <label for="email">Email</label>
+          <p class="label"><%= user.email %></p>
+          <input type="text" name="email" id="email" class="input hide" placeholder="<%= user.email %>">
+          <label for="writersNote">Writer's Note</label>
+          <p class="label"><%= user.writersNote %></p>
+          <input type="text" name="writersNote" id="writersNote" class="input hide" placeholder="<%= user.writersNote %>">
+        </div>
+        <button type="button" class="edit">Edit</button>
+        <button type="submit">Submit</button>
+      </form>
+      </div>
+    <% } %>
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+        let edit = document.querySelector(".edit");
+        let imageInput = document.querySelector(".imageInput");
+        let img = document.querySelector(".profileImage");
+        let labels = document.querySelectorAll(".label");
+        let inputs = document.querySelectorAll(".input");
+  
+        edit.addEventListener("click", () => {
+          labels.forEach((element) => {
+            element.classList.add("hide");
+          });
+          inputs.forEach((element) => {
+            element.classList.remove("hide");
+          });
+        });
+  
+        imageInput.addEventListener("change", (event) => {
+          const file = event.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      </script>
+  </body>
+</html>
